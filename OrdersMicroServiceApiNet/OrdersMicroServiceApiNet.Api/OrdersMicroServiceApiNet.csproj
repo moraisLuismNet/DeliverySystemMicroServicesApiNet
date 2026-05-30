@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrdersMicroServiceApiNet.Infrastructure\OrdersMicroServiceApiNet.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="..\OrdersMicroServiceApiNet.Domain\**\*.cs" />
+    <Compile Remove="..\OrdersMicroServiceApiNet.Application\**\*.cs" />
+    <Compile Remove="..\OrdersMicroServiceApiNet.Infrastructure\**\*.cs" />
+  </ItemGroup>
+
+</Project>

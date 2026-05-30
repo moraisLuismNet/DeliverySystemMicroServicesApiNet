@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>UsersManagementMicroServiceApiNet</AssemblyName>
+    <RootNamespace>UsersManagementMicroServiceApiNet</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="..\UsersManagementMicroServiceApiNet.Application\**\*.cs" />
+    <Compile Remove="..\UsersManagementMicroServiceApiNet.Domain\**\*.cs" />
+    <Compile Remove="..\UsersManagementMicroServiceApiNet.Infrastructure\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="UsersManagementMicroServiceApiNet.IntegrationTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsersManagementMicroServiceApiNet.Application\UsersManagementMicroServiceApiNet.Application.csproj" />
+    <ProjectReference Include="..\UsersManagementMicroServiceApiNet.Infrastructure\UsersManagementMicroServiceApiNet.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+</Project>

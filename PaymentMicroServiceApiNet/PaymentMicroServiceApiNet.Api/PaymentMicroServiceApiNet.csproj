@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="..\PaymentMicroServiceApiNet.Application\**" />
+    <Compile Remove="..\PaymentMicroServiceApiNet.Infrastructure\**" />
+    <Compile Remove="..\PaymentMicroServiceApiNet.Domain\**" />
+    <EmbeddedResource Remove="..\PaymentMicroServiceApiNet.Application\**" />
+    <EmbeddedResource Remove="..\PaymentMicroServiceApiNet.Infrastructure\**" />
+    <EmbeddedResource Remove="..\PaymentMicroServiceApiNet.Domain\**" />
+    <None Remove="..\PaymentMicroServiceApiNet.Application\**" />
+    <None Remove="..\PaymentMicroServiceApiNet.Infrastructure\**" />
+    <None Remove="..\PaymentMicroServiceApiNet.Domain\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PaymentMicroServiceApiNet.Application\PaymentMicroServiceApiNet.Application.csproj" />
+    <ProjectReference Include="..\PaymentMicroServiceApiNet.Infrastructure\PaymentMicroServiceApiNet.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
